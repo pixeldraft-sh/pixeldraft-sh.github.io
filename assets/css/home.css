@@ -716,8 +716,14 @@ html.js .rv.on .stag > * { opacity: 1; translate: 0 0; }
   .ftag { padding: 8px 12px; }
   .reel { flex-basis: 150px; }
   .vcard:nth-child(n) { transform: none; margin-top: 0; }
-  .vg { gap: 14px; scroll-snap-type: x mandatory; scroll-padding-inline: 0; }
-  .vg .vcard { flex-basis: 62vw; width: 62vw; margin-top: 0 !important; }
+  .vg { gap: 14px; scroll-snap-type: x proximity; scroll-padding-inline: 0; }
+  .vcard:nth-child(n) { margin-top: 0; }
+  .vg .vcard { flex-basis: 62vw; width: 62vw; }
+  .vg .vcard:nth-child(1) { transform: rotate(-2deg); }
+  .vg .vcard:nth-child(2) { transform: rotate(1.5deg); margin-top: 22px !important; }
+  .vg .vcard:nth-child(3) { transform: rotate(-1deg); }
+  .vg .vcard:nth-child(4) { transform: rotate(2deg); margin-top: 22px !important; }
+  .vg { padding-bottom: 34px; }
   .vg .vcard .vcard__f strong { font-size: 15px; }
   .vg .vcard .vcard__f small { font-size: 12px; }
   .vg .vcard .vcard__snd { font-size: 12px; padding: 6px 12px; }
