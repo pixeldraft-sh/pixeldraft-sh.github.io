@@ -120,6 +120,12 @@
   /* ---------- Work coverflow ---------- */
   var cfr = document.getElementById('cfr');
   if (cfr) {
+    // shuffle the cards on every load so the order feels fresh
+    var kids = Array.prototype.slice.call(cfr.children);
+    for (var s = kids.length - 1; s > 0; s--) {
+      var j = Math.floor(Math.random() * (s + 1));
+      cfr.appendChild(kids[j]); kids.splice(j, 1);
+    }
     var cards = Array.prototype.slice.call(cfr.querySelectorAll('.cf'));
     var cap = document.getElementById('cfCap');
     var active = -1;
@@ -144,7 +150,11 @@
       var c = cards[i];
       cap.innerHTML = '<b>' + c.getAttribute('data-name') + '</b> <span>— ' + c.getAttribute('data-desc') + '</span>';
       var visit = document.getElementById('cfVisit');
-      if (visit && c.getAttribute('data-url')) visit.href = c.getAttribute('data-url');
+      if (visit) {
+        var url = c.getAttribute('data-url');
+        visit.href = url || 'work.html';
+        visit.style.display = url ? '' : 'none';
+      }
     };
 
     var raf;

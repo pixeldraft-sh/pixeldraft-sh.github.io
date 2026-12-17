@@ -320,6 +320,8 @@ html.js .rv.on .stag > * { opacity: 1; translate: 0 0; }
 .aud__l { flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px; }
 .aud__who { display: flex; align-items: center; gap: 12px; }
 .aud__av { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--ink); --ph-bg: var(--butter); }
+.aud__av--img { display: block; overflow: hidden; position: relative; background: var(--butter); }
+.aud__av--img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .aud__who div { display: flex; flex-direction: column; line-height: 1.25; }
 .aud__who strong { font-size: 17px; }
 .aud__who span { font-size: 13px; color: var(--ink-3); }
