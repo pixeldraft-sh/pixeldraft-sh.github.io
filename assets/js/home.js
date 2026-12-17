@@ -309,16 +309,26 @@
   /* ---------- Year ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Reels: if the Instagram embed never paints, hide the
-     iframe so the card shows its gradient + Watch chip instead of a
-     grey "page not found" box. ---------- */
-  document.querySelectorAll('.reel').forEach(function (card) {
+  /* ---------- Reels: only load the embeds that are actually on screen.
+     The marquee clones the track, so loading every iframe at once (12 of
+     them) wedges Instagram's rate limit and the cards stay empty. ---------- */
+  var reels = document.querySelectorAll('.reel');
+  var loadReel = function (card) {
+    var fr = card.querySelector('iframe');
+    if (!fr || fr.getAttribute('src')) return;
+    fr.setAttribute('src', fr.getAttribute('data-src'));
+  };
+  reels.forEach(function (card) {
     var fr = card.querySelector('iframe');
     if (!fr) return;
-    var loaded = false;
-    fr.addEventListener('load', function () { loaded = true; card.classList.add('is-live'); });
-    setTimeout(function () {
-      if (!loaded) { card.classList.add('is-blocked'); fr.style.display = 'none'; }
-    }, 6000);
+    fr.addEventListener('load', function () { card.classList.add('is-live'); });
   });
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) loadReel(e.target); });
+    }, { rootMargin: '200px' });
+    reels.forEach(function (card) { ro.observe(card); });
+  } else {
+    reels.forEach(loadReel);
+  }
 })();
