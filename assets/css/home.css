@@ -571,7 +571,7 @@ html.js .rv.on .stag > * { opacity: 1; translate: 0 0; }
   .vg::-webkit-scrollbar { display: none; }
   .vg.drag { cursor: grabbing; }
   .vg .vcard {
-    flex: 0 0 clamp(210px, 44vw, 280px); width: clamp(210px, 44vw, 280px);
+    flex: 0 0 clamp(200px, 44vw, 280px); width: clamp(200px, 44vw, 280px);
     scroll-snap-align: start;
   }
   .vg .vcard:nth-child(n) { margin-top: 0; }
@@ -716,8 +716,11 @@ html.js .rv.on .stag > * { opacity: 1; translate: 0 0; }
   .ftag { padding: 8px 12px; }
   .reel { flex-basis: 150px; }
   .vcard:nth-child(n) { transform: none; margin-top: 0; }
-  .vg { gap: 16px; scroll-snap-type: x proximity; }
-  .vg .vcard { flex-basis: 78vw; width: 78vw; }
+  .vg { gap: 14px; scroll-snap-type: x proximity; }
+  .vg .vcard { flex-basis: 62vw; width: 62vw; }
+  .vg .vcard .vcard__f strong { font-size: 15px; }
+  .vg .vcard .vcard__f small { font-size: 12px; }
+  .vg .vcard .vcard__snd { font-size: 12px; padding: 6px 12px; }
   .vg .vcard:nth-child(even) { margin-top: 0; }
   .vtest { padding-top: 64px; }
 }
