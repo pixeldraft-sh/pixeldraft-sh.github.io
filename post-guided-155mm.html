@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guiding a 155mm shell that was never built to be guided — Pixel Draft</title>
+<meta name="description" content="Wind, barrel wear and range push an artillery round off target. Here is the guidance add-on that pulls it back on the coordinate it was given." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+    <nav>
+      <ul class="nav" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Portfolio</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="is-active">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="topbar__cta">
+      <a class="btn btn--sm btn--accent" href="contact.html">Book a call</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / Guided 155mm</div>
+      <span class="eyebrow">Engineering</span>
+      <h1 class="display" style="max-width:22ch">Guiding a shell that was never built to be guided</h1>
+      <div class="post-meta"><span>Engineering</span><i></i><span>7 min read</span><i></i><span>December 2026</span></div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap" style="max-width:880px">
+
+      <figure class="article-hero">
+        <img src="assets/img/cases/artillery-orientation.jpg" alt="Diagram explaining orientation of a flying vehicle: body coordinate system, roll, pitch, yaw and quaternion representation" />
+        <figcaption>Orientation in flight — roll, pitch and yaw, and the quaternion the guidance maths runs on.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p class="lead">A conventional 155mm round is a lump of steel with a fuse. It leaves the barrel, follows a ballistic arc, and lands wherever physics and the weather decide. Our project was to make one land on the coordinate it was given instead.</p>
+
+        <h2>Where the miss comes from</h2>
+        <p>An unguided round is not inaccurate because of one big error. It is inaccurate because four small errors stack up, and none of them are visible on the firing table.</p>
+        <ul>
+          <li><b>Wind:</b> even a moderate crosswind acts on a shell for the whole flight. The longer the flight, the more the drift.</li>
+          <li><b>Barrel wear:</b> a barrel changes slightly with every round fired. The muzzle velocity you assumed is not the muzzle velocity you got.</li>
+          <li><b>Range:</b> a longer shot is a longer exposure to all the other errors. Range multiplies everything else.</li>
+          <li><b>Charge and air density:</b> temperature and altitude change how far the same charge throws the same shell.</li>
+        </ul>
+        <p>The practical answer to all four is volume: fire several rounds and hope the group covers the target. That costs time, costs ammunition, and puts everything within the dispersion radius at risk — including whatever is only near the target by accident.</p>
+
+        <h2>The constraint that shaped the design</h2>
+        <p>The easy version of this project is a new guided shell, built from scratch, with fins and a seeker designed in from the start. That version is also useless to anyone who already owns artillery. Nobody replaces a working inventory to gain accuracy on paper.</p>
+        <p>So the kit had to be an add-on. It fits onto a shell that already exists rather than replacing it. That single constraint drove every other decision: mass budget, where the control authority comes from, and how the unit survives the launch acceleration.</p>
+
+        <blockquote>If it does not fit the shells already in service, it does not ship.</blockquote>
+
+        <h2>How orientation is tracked in flight</h2>
+        <p>The guidance loop needs to know which way the shell is pointing, continuously, in a frame that survives a violent launch. Roll, pitch and yaw as three separate angles sound simple and behave badly near gimbal lock — at certain orientations two of the angles start describing the same rotation and the maths falls apart.</p>
+        <p>So the state is carried as a quaternion: four numbers that describe the orientation without a singularity, and compose cleanly as the shell rotates. Every sensor update rotates the estimate, and the correction is applied in that same frame. The diagram at the top of this post is that coordinate system, and the quaternion behind it.</p>
+
+        <h2>The control loop, in plain terms</h2>
+        <ul>
+          <li><b>Given:</b> a target coordinate, loaded before firing.</li>
+          <li><b>Tracked:</b> the shell's own position and orientation throughout the flight.</li>
+          <li><b>Computed:</b> how far the projected impact point sits from the given coordinate.</li>
+          <li><b>Corrected:</b> control input applied to pull the trajectory back onto the target.</li>
+        </ul>
+        <p>The interesting part is not any single step. It is that all four have to run inside the time available, on hardware that has just been through a cannon launch, with no second attempt.</p>
+
+        <h2>Status</h2>
+        <p>Built and demonstrated as a working prototype. The aim throughout was accuracy from fewer rounds fired, in a form that works with artillery already in service rather than replacing it.</p>
+      </div>
+
+      <div class="post-foot">
+        <a class="arrow-link" href="blog.html">← All posts</a>
+        <a class="btn btn--accent" href="contact.html">Have a similar idea?</a>
+      </div>
+
+      <p class="post-note"><b>Note:</b> add your own test data, range figures and programme dates before publishing. Keep anything under NDA out of the post.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__say">Have an idea?<br />Let's build it.</p>
+      <div class="footer__contact">
+        <a href="mailto:hello@pixeldraft.example">hello@pixeldraft.example</a>
+        <a href="https://wa.me/917835979986" target="_blank" rel="noopener">WhatsApp · +91 78359 79986</a>
+        <a href="#">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+        <p>Websites and Android &amp; iOS apps, taken from idea to launch-ready.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Free consultation</a></li><li><a href="work.html">Portfolio</a></li><li><a href="case-studies.html">Case study</a></li><li><a href="about.html">Team</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Android &amp; iOS app development</a></li><li><a href="services.html">Website development</a></li><li><a href="services.html">MVP development for startups</a></li><li><a href="services.html">Custom software development</a></li><li><a href="services.html">UI/UX design in Figma</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Book a call</a></li><li><a href="#">Instagram ↗</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Pixel Draft. All rights reserved.</span>
+      <span>Built in public, in India</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917835979986" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 78359 79986">&#9990; <span>Chat on WhatsApp · +91 78359 79986</span></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Case studies — Pixel Draft</title>
+<meta name="description" content="Projects we have built: ION Watch, Neurokoon, a camera-based drone return-to-home system, a 155mm artillery guidance add-on and the Routo carpooling app." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+    <nav>
+      <ul class="nav" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Portfolio</a></li>
+        <li><a href="case-studies.html" class="is-active">Case studies</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="topbar__cta">
+      <a class="btn btn--sm btn--accent" href="contact.html">Book a call</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / Case studies</div>
+      <span class="eyebrow">Case studies</span>
+      <h1 class="display">2 founders.<br />Multiple wins.<br />One playbook.</h1>
+
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="cases">
+        <a class="case reveal" href="#ion-watch">
+          <div class="case__img"><img src="assets/img/cases/ion-watch.jpg" alt="ION Watch" loading="lazy" style="object-position:50% 45%" /></div>
+          <div class="case__body">
+            <div class="case__top"><span class="case__no">CASE 01</span><span class="case__tag">Hardware</span></div>
+            <div class="case__amt">ION Watch</div>
+            <div class="case__desc">A ground station that watches space activity and radio signals, and fixes a channel when it starts to drift.</div>
+            <div class="case__name">₹4 lakh government grant</div>
+            <div class="case__link"><span class="arrow-link">Read the story →</span></div>
+          </div>
+        </a>
+        <a class="case reveal" href="#neurokoon">
+          <div class="case__img case__img--fit" style="background:#fff"><img src="assets/img/cases/neurokoon-eeg.jpg" alt="Diagram: how an EEG headband reads brain signals" loading="lazy" /></div>
+          <div class="case__body">
+            <div class="case__top"><span class="case__no">CASE 02</span><span class="case__tag">Assistive tech</span></div>
+            <div class="case__amt">Neurokoon</div>
+            <div class="case__desc">A wearable headset that gives people living with paralysis a way to speak and call for help.</div>
+            <div class="case__name">Working prototype</div>
+            <div class="case__link"><span class="arrow-link">Read the story →</span></div>
+          </div>
+        </a>
+        <a class="case reveal" href="#gps-return">
+          <div class="case__img"><img src="assets/img/cases/gps-return.jpg" alt="Safe Return" loading="lazy" style="object-position:50% 55%" /></div>
+          <div class="case__body">
+            <div class="case__top"><span class="case__no">CASE 03</span><span class="case__tag">Drone safety</span></div>
+            <div class="case__amt">Safe Return</div>
+            <div class="case__desc">When a drone’s GPS is jammed or faked, it navigates home using its camera instead.</div>
+            <div class="case__name">Flying prototype</div>
+            <div class="case__link"><span class="arrow-link">Read the story →</span></div>
+          </div>
+        </a>
+        <a class="case reveal" href="#guided-artillery">
+          <div class="case__img case__img--fit"><img src="assets/img/cases/artillery-orientation.jpg" alt="Diagram: roll, pitch and yaw of a flying vehicle" loading="lazy" /></div>
+          <div class="case__body">
+            <div class="case__top"><span class="case__no">CASE 04</span><span class="case__tag">Defence tech</span></div>
+            <div class="case__amt">Guided 155mm</div>
+            <div class="case__desc">An add-on for standard artillery shells so a round lands on the coordinates it was given.</div>
+            <div class="case__name">Working prototype</div>
+            <div class="case__link"><span class="arrow-link">Read the story →</span></div>
+          </div>
+        </a>
+        <a class="case reveal" href="#routo">
+          <div class="case__img"><img src="assets/img/cases/routo.jpg" alt="Routo" loading="lazy" style="object-position:50% 42%" /></div>
+          <div class="case__body">
+            <div class="case__top"><span class="case__no">CASE 05</span><span class="case__tag">Mobile app</span></div>
+            <div class="case__amt">Routo</div>
+            <div class="case__desc">A carpooling app for people already heading the same way — share the ride, split the fare.</div>
+            <div class="case__name">iOS &amp; Android</div>
+            <div class="case__link"><span class="arrow-link">Read the story →</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <article class="story" id="ion-watch">
+        <div class="story__img"><img src="assets/img/cases/ion-watch.jpg" alt="The ION Watch prototype: camera, touchscreen, Raspberry Pi, GNSS module and Arduino in a 3D-printed enclosure" loading="lazy" /></div>
+        <div class="story__body prose">
+          <span class="case__no">CASE 01 · GOVT. GRANT ₹4 LAKH</span>
+          <h2>ION Watch</h2>
+          <p class="story__lead">A ground station that keeps watch on space activity and the radio spectrum, and steps in when something drifts.</p>
+          <h3>The problem</h3>
+          <p>Space weather and crowded radio bands quietly disturb the signals that communication and navigation depend on. Most teams only find out after a link has already dropped, and the professional monitoring kit that would warn them is expensive and hard to deploy.</p>
+          <h3>What we built</h3>
+          <ul>
+            <li><b>Sensing:</b> a camera and an antenna in one compact enclosure, watching the sky and listening to the frequency bands of interest.</li>
+            <li><b>Edge computing:</b> a Raspberry Pi processes readings on the device, with an Arduino handling the sensors and real-time control.</li>
+            <li><b>Detection:</b> each reading is compared against a learned baseline, so unusual activity or frequency drift is flagged within seconds.</li>
+            <li><b>Correction:</b> when a channel degrades, ION Watch logs the event and retunes or switches to a cleaner channel automatically.</li>
+            <li><b>On-site view:</b> a built-in touchscreen shows live status without needing a laptop.</li>
+          </ul>
+          <h3>Outcome</h3>
+          <p>A low-cost, deployable unit that won a <b>₹4 lakh government grant</b> to take it further.</p>
+        </div>
+      </article>
+
+      <article class="story story--flip" id="neurokoon">
+        <figure class="story__img story__img--wide" style="background:#fff"><img src="assets/img/cases/neurokoon-eeg.jpg" alt="Diagram explaining how an EEG headband works: electrodes detect brain signals, the signals are transmitted to a processor, and the waveform is displayed for analysis" loading="lazy" /><figcaption>How the headband reads brain activity — electrodes pick up the signal, the processor amplifies and filters it, and the pattern is read as intent.</figcaption></figure>
+        <div class="story__body prose">
+          <span class="case__no">CASE 02 · ASSISTIVE TECH</span>
+          <h2>Neurokoon</h2>
+          <p class="story__lead">A lightweight headset that helps people living with paralysis communicate again.</p>
+          <h3>The problem</h3>
+          <p>People with paralysis or severe speech loss are often fully aware but unable to say what they need. Existing assistive devices tend to be costly, bulky or slow to learn, which leaves families guessing.</p>
+          <h3>What we built</h3>
+          <ul>
+            <li><b>Wearable first:</b> a slim band worn around the head, comfortable enough for all-day use in bed or a wheelchair.</li>
+            <li><b>Reading intent:</b> dry EEG electrodes in the band pick up the brain’s electrical activity through the scalp, and the on-board processor amplifies and filters it.</li>
+            <li><b>Turning patterns into choices:</b> the filtered signal is matched against patterns the user can produce on purpose, and each pattern maps to an option on screen.</li>
+            <li><b>From choice to speech:</b> the device turns those choices into words, spoken aloud through its speaker.</li>
+            <li><b>Clear feedback:</b> a light strip shows what the device is doing, so the user and caregiver always know the status.</li>
+            <li><b>Caregiver alerts:</b> urgent requests such as pain, water or help reach a caregiver’s phone straight away.</li>
+          </ul>
+          <h3>Outcome</h3>
+          <p>A working prototype that gives everyday needs a voice and puts some independence back in the user’s hands.</p>
+        </div>
+      </article>
+
+      <article class="story" id="gps-return">
+        <div class="story__img"><img src="assets/img/cases/gps-return.jpg" alt="Drone frame with Raspberry Pi, camera module and breadboard" loading="lazy" /></div>
+        <div class="story__body prose">
+          <span class="case__no">CASE 03 · DRONE SAFETY</span>
+          <h2>Safe Return</h2>
+          <p class="story__lead">If a drone’s GPS is jammed or spoofed, it still finds its way home by looking at the ground.</p>
+          <h3>The problem</h3>
+          <p>Drones trust GPS almost completely. When the signal is blocked or faked, a drone can drift off course, land in the wrong place or be lost entirely.</p>
+          <h3>What we built</h3>
+          <ul>
+            <li><b>Trust check:</b> the flight computer compares GPS with the drone’s own motion sensors and flags readings that don’t add up.</li>
+            <li><b>Visual navigation:</b> a downward camera on a Raspberry Pi matches what it sees against a map captured on the way out.</li>
+            <li><b>Safe return:</b> once GPS is ruled untrustworthy, the drone navigates by camera alone and flies back to its home point.</li>
+          </ul>
+          <h3>Outcome</h3>
+          <p>A flying prototype that keeps the drone recoverable even when satellite positioning can’t be trusted.</p>
+        </div>
+      </article>
+
+      <article class="story story--flip" id="guided-artillery">
+        <figure class="story__img story__img--wide"><img src="assets/img/cases/artillery-orientation.jpg" alt="Diagram explaining orientation of a flying vehicle: body coordinate system, roll, pitch, yaw, combined orientation and quaternion representation" loading="lazy" /><figcaption>Orientation in flight — roll, pitch and yaw, and the quaternion the guidance maths runs on.</figcaption></figure>
+        <div class="story__body prose">
+          <span class="case__no">CASE 04 · DEFENCE TECH</span>
+          <h2>155mm Guided Artillery</h2>
+          <p class="story__lead">A precision-guidance add-on for standard 155mm artillery shells, so a round lands on its given coordinates instead of drifting off target.</p>
+          <h3>The problem</h3>
+          <p>Conventional artillery rounds are unguided. Wind, barrel wear and range all push a shell away from where it was aimed, so hitting one point means firing many rounds — which costs more, takes longer and puts anything nearby at greater risk.</p>
+          <h3>What we built</h3>
+          <p>A prototype kit that fits onto an existing shell rather than replacing it. It is given a target coordinate before firing, tracks its own position in flight, and corrects its path so the round arrives on the coordinate it was given.</p>
+          <p>The aim throughout was accuracy with fewer rounds fired, and a design that works with artillery already in service.</p>
+          <h3>Status</h3>
+          <p>Built and demonstrated as a working prototype.</p>
+        </div>
+      </article>
+
+      <article class="story" id="routo">
+        <div class="story__img"><img src="assets/img/cases/routo.jpg" alt="Routo app logo and tagline: ride together, split the fare" loading="lazy" /></div>
+        <div class="story__body prose">
+          <span class="case__no">CASE 05 · MOBILE APP</span>
+          <h2>Routo</h2>
+          <p class="story__lead">A carpooling app for people already travelling the same way — share the ride, split the fare.</p>
+          <h3>The problem</h3>
+          <p>Most cars on a daily commute carry one person. The driver pays the whole fuel bill, and somebody on the same road pays again for their own cab. Existing options either need a company to organise them or ask strangers to trust each other with no way to check who is who.</p>
+          <h3>What we built</h3>
+          <ul>
+            <li><b>Matching by route:</b> riders are matched to drivers already going their way, not just to a nearby pickup point.</li>
+            <li><b>Fare split:</b> the cost of the trip is divided between everyone in the car, shown up front before anyone commits.</li>
+            <li><b>Verified profiles:</b> riders and drivers are verified before they can book or offer a seat.</li>
+            <li><b>Booking and tracking:</b> seats are reserved in the app, with live trip status for both sides.</li>
+            <li><b>Brand and app design:</b> name, logo, icon set and the full interface, in light and dark mode.</li>
+          </ul>
+          <h3>Status</h3>
+          <p>Designed and built for iOS and Android.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-label"><b>→</b> How we work</div>
+      <div class="timeline">
+        <div class="tl"><div class="tl__year">WEEK 1</div><div><h3>Discovery &amp; scope</h3><p>Free 30-minute call, then a written brief with fixed price and milestones before any work starts.</p></div></div>
+        <div class="tl"><div class="tl__year">WEEK 2–3</div><div><h3>Design</h3><p>Two directions, one chosen. You see progress every Friday, not a reveal at the end.</p></div></div>
+        <div class="tl"><div class="tl__year">WEEK 4+</div><div><h3>Build</h3><p>Clickable staging URL from day one. You can test it the whole way through.</p></div></div>
+        <div class="tl"><div class="tl__year">LAUNCH</div><div><h3>Ship</h3><p>Store submissions, domain, DNS, analytics and a handover video. Then 30 days of free fixes.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="wrap">
+      <div class="callout" style="background:var(--paper);border-color:var(--line)">
+        <div class="callout__grid">
+          <div><h2 class="h2">Want a case study<br />with your name on it?</h2></div>
+          <div class="btn-row" style="margin-top:0;justify-content:flex-end"><a class="btn btn--accent" href="contact.html">Book a discovery call</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__say">Have an idea?<br />Let's build it.</p>
+      <div class="footer__contact">
+        <a href="mailto:hello@pixeldraft.example">hello@pixeldraft.example</a>
+        <a href="https://wa.me/917835979986" target="_blank" rel="noopener">WhatsApp · +91 78359 79986</a>
+        <a href="#">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+        <p>Websites and Android &amp; iOS apps, taken from idea to launch-ready.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Free consultation</a></li><li><a href="work.html">Portfolio</a></li><li><a href="case-studies.html">Case study</a></li><li><a href="about.html">Team</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Android &amp; iOS app development</a></li><li><a href="services.html">Website development</a></li><li><a href="services.html">MVP development for startups</a></li><li><a href="services.html">Custom software development</a></li><li><a href="services.html">UI/UX design in Figma</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Book a call</a></li><li><a href="#">Instagram ↗</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Pixel Draft. All rights reserved.</span>
+      <span>Built in public, in India</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917835979986" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 78359 79986">&#9990; <span>Chat on WhatsApp · +91 78359 79986</span></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

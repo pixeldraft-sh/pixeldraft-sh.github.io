@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reading intent: how Neurokoon turns brain signals into speech — Pixel Draft</title>
+<meta name="description" content="Dry EEG electrodes, a filter chain, and turning a signal pattern into a word someone can say out loud." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+    <nav>
+      <ul class="nav" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Portfolio</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="is-active">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="topbar__cta">
+      <a class="btn btn--sm btn--accent" href="contact.html">Book a call</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / Neurokoon</div>
+      <span class="eyebrow">Engineering</span>
+      <h1 class="display" style="max-width:22ch">Reading intent: brain signals to speech</h1>
+      <div class="post-meta"><span>Engineering</span><i></i><span>6 min read</span><i></i><span>December 2026</span></div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap" style="max-width:880px">
+
+      <figure class="article-hero">
+        <img src="assets/img/cases/neurokoon-eeg.jpg" alt="Diagram explaining how an EEG headband works: electrodes detect brain signals, signals are transmitted to a processor, and the waveform is displayed for analysis" />
+        <figcaption>How the headband reads brain activity — electrodes pick up the signal, the processor amplifies and filters it, and the pattern is read as intent.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p class="lead">People with paralysis or severe speech loss are usually fully aware and completely unable to say what they need. Families end up guessing. Neurokoon is a lightweight headband that tries to give that intent a voice — and the hardest part was never the hardware.</p>
+
+        <h2>What we were not building</h2>
+        <p>The mental picture most people have of this problem is reading words straight off the brain. That is not what a consumer-grade EEG device does, and pretending otherwise would have produced a demo that works once and never again.</p>
+        <p>What dry electrodes on a scalp can reliably give you is a small set of distinguishable states a person can produce on purpose. So the design target was never &ldquo;decode language&rdquo;. It was: give the user a handful of choices they can make deliberately, reliably, in bed or in a wheelchair, all day.</p>
+
+        <h2>The signal chain, end to end</h2>
+        <ul>
+          <li><b>Dry electrodes:</b> no gel, no preparation, no caregiver needed just to set it up. Comfortable enough that it stays on.</li>
+          <li><b>Amplify and filter:</b> the raw scalp signal is tiny and buried in noise. An on-board processor amplifies it and filters out what the electrodes pick up from muscle and mains hum.</li>
+          <li><b>Pattern match:</b> the cleaned signal is compared against patterns the user has learned to produce deliberately.</li>
+          <li><b>Map to a choice:</b> each matched pattern corresponds to one option on screen.</li>
+          <li><b>Speak it:</b> the chosen option becomes a word or phrase, spoken aloud through the speaker.</li>
+        </ul>
+
+        <h2>Feedback is not a nice-to-have</h2>
+        <p>An interface that guesses at your intent and gives no sign of what it guessed is unusable. Every step has to be visible. A light strip on the device shows what state it is in, so the user always knows whether it is reading, waiting, or has picked something up.</p>
+        <p>The same applies to the caregiver. An urgent request — pain, water, help — should not sit in an app that nobody is looking at. It goes straight to the caregiver's phone.</p>
+
+        <blockquote>The user must always be able to tell what the device thinks they said.</blockquote>
+
+        <h2>Why comfort is an engineering requirement</h2>
+        <p>This is the difference between a wearable and a prototype. A band that is uncomfortable after an hour will be taken off, and a device that comes off cannot give anyone independence. Every trade-off we made on the electrode side traded signal quality against how long someone would actually keep it on.</p>
+
+        <h2>Status</h2>
+        <p>A working prototype that turns a small set of deliberate intent patterns into spoken words and caregiver alerts — putting everyday needs within reach without a second person in the room.</p>
+      </div>
+
+      <div class="post-foot">
+        <a class="arrow-link" href="blog.html">← All posts</a>
+        <a class="btn btn--accent" href="contact.html">Have a similar idea?</a>
+      </div>
+
+      <p class="post-note"><b>Note:</b> add accuracy figures, user-testing notes and the exact electrode count before publishing.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__say">Have an idea?<br />Let's build it.</p>
+      <div class="footer__contact">
+        <a href="mailto:hello@pixeldraft.example">hello@pixeldraft.example</a>
+        <a href="https://wa.me/917835979986" target="_blank" rel="noopener">WhatsApp · +91 78359 79986</a>
+        <a href="#">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+        <p>Websites and Android &amp; iOS apps, taken from idea to launch-ready.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Free consultation</a></li><li><a href="work.html">Portfolio</a></li><li><a href="case-studies.html">Case study</a></li><li><a href="about.html">Team</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Android &amp; iOS app development</a></li><li><a href="services.html">Website development</a></li><li><a href="services.html">MVP development for startups</a></li><li><a href="services.html">Custom software development</a></li><li><a href="services.html">UI/UX design in Figma</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Book a call</a></li><li><a href="#">Instagram ↗</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Pixel Draft. All rights reserved.</span>
+      <span>Built in public, in India</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917835979986" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 78359 79986">&#9990; <span>Chat on WhatsApp · +91 78359 79986</span></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

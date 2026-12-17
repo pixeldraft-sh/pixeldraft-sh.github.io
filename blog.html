@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog — Pixel Draft</title>
+<meta name="description" content="Build-in-public notes: what we shipped, what it cost, what broke." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+    <nav>
+      <ul class="nav" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Portfolio</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="is-active">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="topbar__cta">
+      <a class="btn btn--sm btn--accent" href="contact.html">Book a call</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / Blog</div>
+      <span class="eyebrow">Build in public</span>
+      <h1 class="display">Notes from<br />the workshop</h1>
+      <p class="lead" style="margin-top:16px">What we shipped, what it cost, what broke. Sample posts — replace with your own.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="posts">
+        <a class="post reveal" href="post-routo.html"><div class="post__img"><img src="assets/img/work/routo.jpg" alt="Routo — ride together, split the fare" loading="lazy" /></div><div class="post__body"><div class="post__meta">Engineering · 6 min</div><h3>How we built Routo</h3><p>Matching riders by route instead of by pickup point, and the fare split that had to be clear before anyone booked.</p></div></a>
+        <a class="post reveal" href="post-guided-155mm.html"><div class="post__img"><img src="assets/img/cases/artillery-orientation.jpg" alt="Diagram: roll, pitch and yaw of a flying vehicle" loading="lazy" /></div><div class="post__body"><div class="post__meta">Engineering · 7 min</div><h3>Guiding a 155mm shell that was never built to be guided</h3><p>Wind, barrel wear and range push a round off target. Here is the maths and the kit that pulls it back.</p></div></a>
+        <a class="post reveal" href="post-neurokoon.html"><div class="post__img"><img src="assets/img/cases/neurokoon-eeg.jpg" alt="Diagram explaining how an EEG headband works" loading="lazy" /></div><div class="post__body"><div class="post__meta">Engineering · 6 min</div><h3>Reading intent: how Neurokoon turns brain signals into speech</h3><p>Dry electrodes, a filter chain, and turning a signal pattern into a word someone can say out loud.</p></div></a>
+        <a class="post reveal" href="post-ion-watch.html"><div class="post__img"><img src="assets/img/cases/ion-watch.jpg" alt="ION Watch ground station prototype" loading="lazy" /></div><div class="post__body"><div class="post__meta">Case study · 5 min</div><h3>ION Watch: the ground station behind the ₹4 lakh grant</h3><p>Watching space weather and the radio spectrum on a Raspberry Pi, and retuning a channel before it drops.</p></div></a>
+        <a class="post reveal" href="post-sih-2025.html"><div class="post__img"><img src="assets/img/wins/sih2025.jpg" alt="Smart India Hackathon 2025 — Grand Finale" loading="lazy" style="object-position:50% 62%" /></div><div class="post__body"><div class="post__meta">Build in public · 5 min</div><h3>SIH 2025 Grand Finale: what the win actually took</h3><p>Two founders, a fixed problem statement and 36 hours of nothing but the demo.</p></div></a>
+        <a class="post reveal" href="post-7cheese.html"><div class="post__img"><img src="assets/img/work/7cheesepizza.jpg" alt="7 Cheese Pizza website" loading="lazy" /></div><div class="post__body"><div class="post__meta">Client work · 4 min</div><h3>What a small-business site actually needs — 7 Cheese Pizza</h3><p>Menu, phone number, opening hours, and a page that loads fast on a phone on mobile data.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="callout callout--ink">
+        <div class="callout__grid">
+          <div><h2 class="h2">Get these in your inbox.</h2><p class="lead" style="margin-top:12px">Occasional, long-form, no growth-hacks.</p></div>
+          <form class="form" data-demo novalidate style="margin-top:0">
+            <div class="field-row" style="grid-template-columns:1fr auto;align-items:end">
+              <div class="field"><label for="nemail" style="color:rgba(255,255,255,.6)">Email</label><input id="nemail" type="email" placeholder="you@company.com" required style="background:#fff" /></div>
+              <button class="btn btn--accent" type="submit">Subscribe</button>
+            </div>
+            <div class="form__ok">Demo only — connect a real list before launch.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__say">Have an idea?<br />Let's build it.</p>
+      <div class="footer__contact">
+        <a href="mailto:hello@pixeldraft.example">hello@pixeldraft.example</a>
+        <a href="https://wa.me/917835979986" target="_blank" rel="noopener">WhatsApp · +91 78359 79986</a>
+        <a href="#">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+        <p>Websites and Android &amp; iOS apps, taken from idea to launch-ready.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Free consultation</a></li><li><a href="work.html">Portfolio</a></li><li><a href="case-studies.html">Case study</a></li><li><a href="about.html">Team</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Android &amp; iOS app development</a></li><li><a href="services.html">Website development</a></li><li><a href="services.html">MVP development for startups</a></li><li><a href="services.html">Custom software development</a></li><li><a href="services.html">UI/UX design in Figma</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Book a call</a></li><li><a href="#">Instagram ↗</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Pixel Draft. All rights reserved.</span>
+      <span>Built in public, in India</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917835979986" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 78359 79986">&#9990; <span>Chat on WhatsApp · +91 78359 79986</span></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ION Watch: the ground station behind the ₹4 lakh grant — Pixel Draft</title>
+<meta name="description" content="Watching space weather and the radio spectrum on a Raspberry Pi, and retuning a channel before it drops." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+    <nav>
+      <ul class="nav" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Portfolio</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="is-active">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="topbar__cta">
+      <a class="btn btn--sm btn--accent" href="contact.html">Book a call</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / ION Watch</div>
+      <span class="eyebrow">Case study</span>
+      <h1 class="display" style="max-width:20ch">The ground station behind the grant</h1>
+      <div class="post-meta"><span>Case study</span><i></i><span>5 min read</span><i></i><span>December 2026</span></div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap" style="max-width:880px">
+
+      <figure class="article-hero">
+        <img src="assets/img/cases/ion-watch.jpg" alt="The ION Watch prototype: camera, touchscreen, Raspberry Pi, GNSS module and Arduino in a 3D-printed enclosure" />
+        <figcaption>ION Watch — camera, touchscreen, Raspberry Pi, GNSS module and Arduino in one 3D-printed enclosure.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p class="lead">Space weather and crowded radio bands quietly disturb the signals that communication and navigation depend on. Most teams find out after a link has already dropped. ION Watch is a small ground station built to notice earlier — and it won a ₹4 lakh government grant to go further.</p>
+
+        <h2>The gap we were aiming at</h2>
+        <p>Professional space-weather and spectrum-monitoring equipment exists. It is expensive, it is not portable, and it assumes somebody is watching it. That leaves out exactly the people who most need a warning: a small ground segment, a field team, a student lab running a satellite they built.</p>
+        <p>So the target was not &ldquo;replace the professional kit&rdquo;. It was: make a unit that costs a fraction, fits on a desk or in a bag, and tells you something is drifting without anyone needing to interpret a raw spectrum plot.</p>
+
+        <h2>What is actually inside</h2>
+        <ul>
+          <li><b>Sensing:</b> a camera watching the sky and an antenna listening to the bands of interest — two different views of the same environment.</li>
+          <li><b>Edge computing:</b> a Raspberry Pi does the processing on the device, with an Arduino handling sensors and real-time control. Splitting those jobs mattered: the Pi is not reliable at hard timing, and the Arduino is not good at image work.</li>
+          <li><b>Detection:</b> each reading is compared against a learned baseline, so drift or unusual activity is flagged within seconds rather than after a link failure.</li>
+          <li><b>Correction:</b> when a channel degrades, the unit logs the event and retunes or switches to a cleaner channel on its own.</li>
+          <li><b>On-site view:</b> a built-in touchscreen shows live status, so the device is usable with no laptop attached.</li>
+        </ul>
+
+        <h2>Why the baseline matters more than the sensor</h2>
+        <p>Anyone can log a number. The useful part is knowing whether today's number is normal. A fixed threshold fails both ways — it either fires constantly on a bad day or misses a real event because the threshold was set on a quiet one.</p>
+        <p>So the unit learns what normal looks like at its own location and compares against that. It is a modest piece of statistics and it is the difference between a data logger and something that can tell you to act.</p>
+
+        <blockquote>A reading is only useful if the device can tell you whether it is normal.</blockquote>
+
+        <h2>The enclosure was part of the work</h2>
+        <p>Everything reference-worthy in a hardware project tends to be inside the box, and the box gets decided last. That is backwards. The enclosure set the constraints: how much room the antenna had, how the camera saw the sky, how the touchscreen could be reached, and how the whole thing cooled without a fan.</p>
+        <p>Building it as a single 3D-printed unit early meant we found those conflicts while they were still cheap to fix.</p>
+
+        <h2>Outcome</h2>
+        <p>A low-cost, deployable monitoring unit that won a <b>₹4 lakh government grant</b> to take it further. The grant is the headline; the more useful result is that the sensing, detection and correction chain runs end to end on hardware you can carry.</p>
+      </div>
+
+      <div class="post-foot">
+        <a class="arrow-link" href="blog.html">← All posts</a>
+        <a class="btn btn--accent" href="contact.html">Have a similar idea?</a>
+      </div>
+
+      <p class="post-note"><b>Note:</b> the full technical write-up with the sensing chain lives on the <a href="case-studies.html#ion-watch" style="text-decoration:underline">case studies page</a>. Add grant scheme details and dates before publishing.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__say">Have an idea?<br />Let's build it.</p>
+      <div class="footer__contact">
+        <a href="mailto:hello@pixeldraft.example">hello@pixeldraft.example</a>
+        <a href="https://wa.me/917835979986" target="_blank" rel="noopener">WhatsApp · +91 78359 79986</a>
+        <a href="#">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+        <p>Websites and Android &amp; iOS apps, taken from idea to launch-ready.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Free consultation</a></li><li><a href="work.html">Portfolio</a></li><li><a href="case-studies.html">Case study</a></li><li><a href="about.html">Team</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Android &amp; iOS app development</a></li><li><a href="services.html">Website development</a></li><li><a href="services.html">MVP development for startups</a></li><li><a href="services.html">Custom software development</a></li><li><a href="services.html">UI/UX design in Figma</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Book a call</a></li><li><a href="#">Instagram ↗</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Pixel Draft. All rights reserved.</span>
+      <span>Built in public, in India</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917835979986" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 78359 79986">&#9990; <span>Chat on WhatsApp · +91 78359 79986</span></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

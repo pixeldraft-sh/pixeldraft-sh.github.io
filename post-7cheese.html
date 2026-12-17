@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What a small-business site actually needs — 7 Cheese Pizza — Pixel Draft</title>
+<meta name="description" content="Menu, phone number, opening hours, and a page that loads fast on a phone on mobile data." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+    <nav>
+      <ul class="nav" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Portfolio</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="is-active">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="topbar__cta">
+      <a class="btn btn--sm btn--accent" href="contact.html">Book a call</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / 7 Cheese Pizza</div>
+      <span class="eyebrow">Client work</span>
+      <h1 class="display" style="max-width:20ch">What a small business site actually needs</h1>
+      <div class="post-meta"><span>Client work</span><i></i><span>4 min read</span><i></i><span>December 2026</span></div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap" style="max-width:880px">
+
+      <figure class="article-hero">
+        <img src="assets/img/work/7cheesepizza.jpg" alt="7 Cheese Pizza — online ordering and delivery site" />
+        <figcaption>7 Cheese Pizza — online ordering, built to load fast on mobile data.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p class="lead">Most small-business sites are built for the person who commissions them, not the person who uses them. A pizza shop does not need a brand story. It needs a customer standing outside on 4G to find the menu and the phone number in under three seconds.</p>
+
+        <h2>The three questions every visitor has</h2>
+        <p>Whether it is a restaurant, a clinic or a workshop, someone arriving on a small-business site is trying to answer one of three things:</p>
+        <ul>
+          <li><b>What do you have?</b> The menu, the services, the stock — visible without scrolling through an intro animation.</li>
+          <li><b>What does it cost?</b> Even a range is better than nothing. Prices hidden behind &ldquo;contact us&rdquo; lose the visitor who is comparing.</li>
+          <li><b>How do I reach you?</b> A phone number that is tappable, not an image of a phone number.</li>
+        </ul>
+        <p>Everything else on the page is optional. These three are not.</p>
+
+        <blockquote>A visitor on a phone is not browsing. They are deciding.</blockquote>
+
+        <h2>Where the weight actually goes</h2>
+        <p>The single biggest factor in whether a small site works is how fast it opens on a mid-range Android phone on mobile data. Not on your laptop with fibre, not on a desktop preview — on the phone the customer is actually holding.</p>
+        <p>That means the hero image is the enemy. A dozen full-resolution photos of the food look great in a design review and take four seconds to appear in the real world. Compressed images, sized to what is actually displayed, are the difference between a customer and a bounce.</p>
+        <p>Concretely, what we did on this build:</p>
+        <ul>
+          <li>Images sized to their display width and compressed, lazy-loaded below the fold.</li>
+          <li>No carousel on the hero. A carousel delays the first meaningful paint and most visitors never see slide two.</li>
+          <li>System-safe fonts for body text, one display font at most.</li>
+          <li>Menu sections as plain text, not a PDF or a gallery of images.</li>
+        </ul>
+
+        <h2>The phone number is a link</h2>
+        <p>This sounds too small to matter and it is the most common miss on local business sites. A number printed as text has to be read, remembered and typed. A number that is a <code>tel:</code> link is one tap. On a phone that is the entire difference in whether someone calls.</p>
+        <p>Same for the address: a link into the maps app, not a static image of a map that the visitor cannot interact with.</p>
+
+        <h2>What we deliberately left out</h2>
+        <p>No blog, no newsletter signup, no testimonials carousel, no cookie banner for analytics we were not running. Every one of those is a thing that can break, needs updating, or adds a step between the customer and the order.</p>
+        <p>The site is small on purpose. It has one job and it does that job on a bad connection.</p>
+
+        <h2>The takeaway</h2>
+        <p>For a local business, a good site is almost embarrassingly plain: what you sell, what it costs, and a button that calls you. Speed beats polish, and the phone is the only device that matters until proven otherwise.</p>
+      </div>
+
+      <div class="post-foot">
+        <a class="arrow-link" href="blog.html">← All posts</a>
+        <a class="btn btn--accent" href="contact.html">Need a site like this?</a>
+      </div>
+
+      <p class="post-note"><b>Note:</b> add the live URL, the page-speed numbers before and after, and your own screenshots before publishing.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__say">Have an idea?<br />Let's build it.</p>
+      <div class="footer__contact">
+        <a href="mailto:hello@pixeldraft.example">hello@pixeldraft.example</a>
+        <a href="https://wa.me/917835979986" target="_blank" rel="noopener">WhatsApp · +91 78359 79986</a>
+        <a href="#">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+        <p>Websites and Android &amp; iOS apps, taken from idea to launch-ready.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Free consultation</a></li><li><a href="work.html">Portfolio</a></li><li><a href="case-studies.html">Case study</a></li><li><a href="about.html">Team</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Android &amp; iOS app development</a></li><li><a href="services.html">Website development</a></li><li><a href="services.html">MVP development for startups</a></li><li><a href="services.html">Custom software development</a></li><li><a href="services.html">UI/UX design in Figma</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Book a call</a></li><li><a href="#">Instagram ↗</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Pixel Draft. All rights reserved.</span>
+      <span>Built in public, in India</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917835979986" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 78359 79986">&#9990; <span>Chat on WhatsApp · +91 78359 79986</span></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

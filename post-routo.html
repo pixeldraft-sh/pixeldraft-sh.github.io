@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How we built Routo — Pixel Draft</title>
+<meta name="description" content="Matching riders by route instead of pickup point, and the fare split that had to be clear before anyone booked." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+    <nav>
+      <ul class="nav" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Portfolio</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="is-active">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="topbar__cta">
+      <a class="btn btn--sm btn--accent" href="contact.html">Book a call</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / Routo</div>
+      <span class="eyebrow">Engineering</span>
+      <h1 class="display" style="max-width:20ch">How we built Routo</h1>
+      <div class="post-meta"><span>Engineering</span><i></i><span>6 min read</span><i></i><span>December 2026</span></div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap" style="max-width:880px">
+
+      <figure class="article-hero">
+        <img src="assets/img/cases/routo.jpg" alt="Routo app logo and tagline: ride together, split the fare" />
+        <figcaption>Routo — ride together, split the fare.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p class="lead">Most cars on a daily commute carry one person. The driver pays the whole fuel bill, and somebody on exactly the same road pays again for their own cab. Routo exists to close that gap — but the obvious way to build it is the wrong way.</p>
+
+        <h2>Why &ldquo;nearest driver&rdquo; was the wrong model</h2>
+        <p>Every ride app you have used starts with distance: find the driver closest to you. That works for a ten-minute cab in a city, and it is close to useless for a daily commute. Two people can be three hundred metres apart and heading in opposite directions.</p>
+        <p>So we built the matching around the route, not the pin. A driver publishes where they are leaving from, where they are going, and roughly when. A rider gives the same three things. The match runs on overlap of the path, not on proximity to a point.</p>
+        <p>That one decision changed the whole data model. A ride is no longer a trip from A to B that a stranger joins. It is a corridor that two people already share, and the app's job is to tell them.</p>
+
+        <h2>The fare split had to be visible first</h2>
+        <p>Carpooling apps die on the same rock: nobody wants to find out the price after they commit. If the split appears after the seat is booked, people cancel — and a cancellation in a shared ride costs the driver, not the platform.</p>
+        <p>So the number comes before the button. Before anyone taps anything, both sides see the full trip cost and exactly how it divides between the people in the car. If a second rider joins later, the price for the first rider drops, and the app says so rather than quietly keeping the difference.</p>
+
+        <blockquote>Show the split before the seat, and the cancellation problem mostly disappears.</blockquote>
+
+        <h2>Trust is a verification problem</h2>
+        <p>Asking strangers to share a car is asking them to trust each other. Given no way to check who is who, most people don't. Every rider and driver is verified before they can book or offer a seat, and the profile they build carries across trips, so a bad experience is not anonymous.</p>
+
+        <h2>What the build actually covered</h2>
+        <ul>
+          <li><b>Route matching:</b> pairing on shared path and time window rather than a pickup radius.</li>
+          <li><b>Fare split:</b> trip cost divided across occupants, shown up front, re-adjusting when the car fills.</li>
+          <li><b>Verified profiles:</b> verification gate before a seat can be booked or offered.</li>
+          <li><b>Booking and live status:</b> seat reservation with trip state visible to both sides.</li>
+          <li><b>Brand and interface:</b> name, logo, icon set and the full app design in light and dark mode.</li>
+        </ul>
+
+        <h2>What we would do differently</h2>
+        <p>We designed the light and dark interfaces together from the first screen, which was right, but we treated the map as decoration for too long. In a route-first app the map <em>is</em> the product — it is where a rider decides whether the overlap is real. Rebuilding that view last cost us rework.</p>
+        <p>If we started again, the corridor map would be the first thing drawn, before onboarding, before profiles, before anything else.</p>
+      </div>
+
+      <div class="post-foot">
+        <a class="arrow-link" href="blog.html">← All posts</a>
+        <a class="btn btn--accent" href="contact.html">Have a similar idea?</a>
+      </div>
+
+      <p class="post-note"><b>Note:</b> this post describes the project as built. Add your own metrics, launch dates and screenshots before publishing.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__say">Have an idea?<br />Let's build it.</p>
+      <div class="footer__contact">
+        <a href="mailto:hello@pixeldraft.example">hello@pixeldraft.example</a>
+        <a href="https://wa.me/917835979986" target="_blank" rel="noopener">WhatsApp · +91 78359 79986</a>
+        <a href="#">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo" href="index.html"><span class="logo__mark"><i></i><i></i><i></i><i></i></span><span class="logo__word">PIXEL<span>DRAFT</span></span></a>
+        <p>Websites and Android &amp; iOS apps, taken from idea to launch-ready.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Free consultation</a></li><li><a href="work.html">Portfolio</a></li><li><a href="case-studies.html">Case study</a></li><li><a href="about.html">Team</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="services.html">Android &amp; iOS app development</a></li><li><a href="services.html">Website development</a></li><li><a href="services.html">MVP development for startups</a></li><li><a href="services.html">Custom software development</a></li><li><a href="services.html">UI/UX design in Figma</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Book a call</a></li><li><a href="#">Instagram ↗</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Pixel Draft. All rights reserved.</span>
+      <span>Built in public, in India</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917835979986" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, +91 78359 79986">&#9990; <span>Chat on WhatsApp · +91 78359 79986</span></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
