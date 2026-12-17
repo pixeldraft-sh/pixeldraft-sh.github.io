@@ -335,6 +335,14 @@ html.js .rv.on .stag > * { opacity: 1; translate: 0 0; }
 .aud__r-t svg { width: 40px; height: 22px; }
 .reels { overflow: hidden; padding: 18px 0 24px; }
 .reels .marq { gap: 18px; animation-duration: 55s; }
+/* Reel cards: Instagram embed in an iframe, cropped to the 9:16 video.
+   If the embed can't load (login wall / rate limit) the card keeps its
+   coloured gradient and the Watch chip, so it never shows an empty grey box. */
+.reel::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,0) 55%);
+}
+.reel__chip { z-index: 2; }
 .reel {
   position: relative; flex: 0 0 196px; aspect-ratio: 9 / 16; border-radius: 24px;
   border: 1.5px solid var(--ink); display: flex; align-items: center; justify-content: center;

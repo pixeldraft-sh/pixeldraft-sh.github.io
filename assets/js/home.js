@@ -6,7 +6,7 @@
   /* ---------- Team data — photos live in assets/img/team/ ---------- */
   var TEAM = [
     { name: 'Siddhi',   role: 'Founder',           team: 'Leadership',  yrs: '3 yrs', loves: 'Turning a founder’s rough sketch into a product people love to use.', bg: '#E3F4E6', img: 'siddhi.jpg',   pos: '50% 20%' },
-    { name: 'Harshit',  role: 'Co-founder',        team: 'Leadership',  yrs: '3 yrs', loves: 'Shipping fast, clean builds that launch exactly when promised.',            bg: '#E7EEFF', img: 'harshit.jpg',  pos: '45% 30%' },
+    { name: 'Harshit',  role: 'Founder',           team: 'Leadership',  yrs: '3 yrs', loves: 'Shipping fast, clean builds that launch exactly when promised.',            bg: '#E7EEFF', img: 'harshit.jpg',  pos: '45% 30%' },
     { name: 'Claude',   role: 'AI Teammate',       team: 'AI',          yrs: '24/7',  loves: 'Code, copy and ideas — at any hour, without a coffee break.',               bg: '#FFFFFF', img: 'claude.jpg',   pos: '50% 50%' },
     { name: 'ChatGPT',  role: 'AI Teammate',       team: 'AI',          yrs: '24/7',  loves: 'Quick research, first drafts and prompts that actually solve problems.',     bg: '#FFFFFF', img: 'chatgpt.jpg',  pos: '50% 62%' },
     { name: 'Piyush',   role: 'Full Stack Dev',    team: 'Engineering', yrs: '2 yrs', loves: 'APIs and dashboards that turn messy data into decisions.',                  bg: '#FFFFFF', img: 'piyush.jpg',   pos: '50% 22%' },
@@ -308,4 +308,17 @@
 
   /* ---------- Year ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Reels: if the Instagram embed never paints, hide the
+     iframe so the card shows its gradient + Watch chip instead of a
+     grey "page not found" box. ---------- */
+  document.querySelectorAll('.reel').forEach(function (card) {
+    var fr = card.querySelector('iframe');
+    if (!fr) return;
+    var loaded = false;
+    fr.addEventListener('load', function () { loaded = true; card.classList.add('is-live'); });
+    setTimeout(function () {
+      if (!loaded) { card.classList.add('is-blocked'); fr.style.display = 'none'; }
+    }, 6000);
+  });
 })();
