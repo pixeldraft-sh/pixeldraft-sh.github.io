@@ -548,7 +548,35 @@ html.js .rv.on .stag > * { opacity: 1; translate: 0 0; }
 .dot-red { display: inline-flex; align-items: center; gap: 8px; }
 .dot-red::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.4s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .2; } }
+
 .vg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 26px; align-items: start; }
+
+/*
+  Swipeable testimonial rail. Below 1000px the cards stop stacking and sit side
+  by side in one row the visitor can swipe / drag both ways. The negative and
+  matching padding pull the row out to the screen edges while keeping the first
+  card lined up with the section heading.
+*/
+@media (max-width: 1000px) {
+  .vtest { --vpad: var(--pad); }
+  .vg {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    align-items: start; gap: 22px;
+    padding: 6px var(--vpad) 22px;
+    margin-inline: calc(-1 * var(--vpad));
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--vpad);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain; cursor: grab; touch-action: pan-x pan-y;
+  }
+  .vg::-webkit-scrollbar { display: none; }
+  .vg.drag { cursor: grabbing; }
+  .vg .vcard {
+    flex: 0 0 clamp(210px, 44vw, 280px); width: clamp(210px, 44vw, 280px);
+    scroll-snap-align: start;
+  }
+  .vg .vcard:nth-child(n) { margin-top: 0; }
+  .vg .vcard:nth-child(even) { margin-top: 26px; }
+}
 .vcard {
   padding: 10px 10px 14px; border-radius: 24px; background: var(--white);
   border: 1.5px solid var(--ink); box-shadow: 0 6px 0 var(--ink);
@@ -688,6 +716,10 @@ html.js .rv.on .stag > * { opacity: 1; translate: 0 0; }
   .ftag { padding: 8px 12px; }
   .reel { flex-basis: 150px; }
   .vcard:nth-child(n) { transform: none; margin-top: 0; }
+  .vg { gap: 16px; scroll-snap-type: x proximity; }
+  .vg .vcard { flex-basis: 78vw; width: 78vw; }
+  .vg .vcard:nth-child(even) { margin-top: 0; }
+  .vtest { padding-top: 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

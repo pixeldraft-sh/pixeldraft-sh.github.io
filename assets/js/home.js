@@ -98,6 +98,7 @@
     var down = false, sx = 0, sl = 0, moved = false;
     el.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse') return;
+      if (el.scrollWidth <= el.clientWidth) return;
       down = true; moved = false; sx = e.clientX; sl = el.scrollLeft;
     });
     window.addEventListener('pointermove', function (e) {
@@ -175,6 +176,9 @@
 
   var bs = document.getElementById('bscroll');
   if (bs) dragScroll(bs);
+
+  var vg = document.querySelector('.vg');
+  if (vg) dragScroll(vg);
 
   /* ---------- FAQ accordion ---------- */
   document.querySelectorAll('.faq__q').forEach(function (q) {
